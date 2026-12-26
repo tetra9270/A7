@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A7 Fashion | Men's shirts, jackets and sportswear</title>
+<meta name="description" content="A7 Fashion makes men's shirts, jackets and sportswear for every day. See each piece in 3D, find your size and shop online.">
+<meta name="theme-color" content="#c30d22">
+<meta property="og:title" content="A7 Fashion">
+<meta property="og:description" content="Men's shirts, jackets and sportswear. Less ordinary. More you.">
+<link rel="icon" href="favicon.png">
+<link rel="preload" as="image" href="img/model-1.webp">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="loading">
+<a class="skip" href="#shop">Skip to shop</a>
+<div id="intro" aria-hidden="true"><div class="logo" id="introLogo" data-ink="#ffffff"></div></div>
+
+<header id="top" class="on-red">
+  <a href="#home" class="logo" data-lottie="logo" aria-label="A7 Fashion, home"></a>
+  <nav aria-label="Main">
+    <a href="#shop">Shop</a><a href="#room">3D room</a><a href="#fit">Find your size</a><a href="#outfit">Build an outfit</a><a href="#owners">Owners</a>
+  </nav>
+  <div class="tools">
+    <button class="ico" data-open="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+    <button class="ico" data-open="saved" aria-label="Saved items"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20Z"/></svg><b id="wishCount" hidden></b></button>
+    <button class="ico" data-open="bag" aria-label="Your bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><b id="bagCount" hidden></b></button>
+    <button class="ico burger" data-open="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="scene"><canvas id="heroGl" aria-hidden="true"></canvas><img class="still" src="img/model-1.webp" alt="Man in a black A7 shirt"></div>
+  <div class="hero-text">
+    <h1><span>Less</span> <span>ordinary.</span><br><span>More</span> <span>you.</span></h1>
+    <p>Shirts, jackets and sportswear for men, from <strong id="fromPrice">₹399</strong>.</p>
+    <div class="row"><a class="btn white" href="#shop">Shop now</a><a class="btn line" href="#room">See it in 3D</a></div>
+  </div>
+</section>
+
+<section class="ticker" aria-label="Categories"><div class="track"></div></section>
+
+<section id="rail" class="rail">
+  <div class="pin">
+    <div class="rail-head"><h2>Walk the rail</h2><p>Keep scrolling. Tap any piece to open it.</p></div>
+    <div class="scene"><canvas id="railGl" aria-hidden="true"></canvas></div>
+    <div class="rail-card" aria-live="off">
+      <div><h3 id="railName"></h3><p id="railInfo"></p></div>
+      <button class="btn ink" id="railOpen">View piece</button>
+    </div>
+    <div class="rail-bar"><i></i></div>
+  </div>
+</section>
+
+<section id="shop" class="wrap shop">
+  <div class="shop-head">
+    <h2 class="big">Pieces to own</h2>
+    <p id="stockNote"></p>
+  </div>
+  <div class="filters">
+    <div class="chips" id="cats" role="group" aria-label="Category"></div>
+    <label class="check"><input type="checkbox" id="onlyStock"> In stock only</label>
+    <label class="sel">Sort <select id="sort"><option value="pick">Our pick</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="off">Biggest discount</option></select></label>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="room" class="room" style="--c:#ff5a1f">
+  <div class="scene"><canvas id="roomGl" tabindex="0" role="img" aria-label="3D garment. Use the left and right arrow keys to turn it."></canvas><img class="still" src="img/shirt-cut.webp" alt="Black shirt on a hanger"></div>
+  <div class="room-text">
+    <h2 class="big">Turn it.<br>Look closer.</h2>
+    <p>Drag the piece left or right to see how it falls.</p>
+    <div class="seg" role="group" aria-label="Choose a piece"><button data-g="shirt" aria-pressed="true">Shirt</button><button data-g="jacket" aria-pressed="false">Jacket</button></div>
+    <div class="swatches" role="group" aria-label="Wall colour"></div>
+    <dl id="roomSpec"></dl>
+    <button class="btn ink" id="roomOpen">View piece</button>
+  </div>
+</section>
+
+<section class="stack" id="collections" aria-label="Collections"></section>
+
+<section id="fit" class="wrap fit">
+  <div class="fit-word" aria-hidden="true"><span id="fitWord">M</span></div>
+  <div class="fit-form">
+    <h2>Find your size</h2>
+    <div class="seg" role="group" aria-label="What are you buying?"><button data-k="tops" aria-pressed="true">Shirt or jacket</button><button data-k="lowers" aria-pressed="false">Lower</button></div>
+    <label for="inches"><span id="inchLabel">Chest</span> <output id="inchOut"></output></label>
+    <input type="range" id="inches" step="0.5">
+    <div class="seg" role="group" aria-label="How do you like it?"><button data-e="-1" aria-pressed="false">Close</button><button data-e="0" aria-pressed="true">Regular</button><button data-e="1" aria-pressed="false">Loose</button></div>
+    <p class="fit-say" id="fitSay" aria-live="polite"></p>
+    <div id="fitItems" class="fit-items"></div>
+    <p class="fine">Based on common Indian body sizes. Check the piece's own label before you buy.</p>
+  </div>
+</section>
+
+<section id="outfit" class="outfit">
+  <div class="wrap">
+    <h2 class="big">Build an outfit</h2>
+    <div class="outfit-in">
+      <div class="slot" data-slot="top"><button class="arrow" data-d="-1" aria-label="Previous top">‹</button><div class="flip"></div><button class="arrow" data-d="1" aria-label="Next top">›</button></div>
+      <div class="slot" data-slot="bottom"><button class="arrow" data-d="-1" aria-label="Previous lower">‹</button><div class="flip"></div><button class="arrow" data-d="1" aria-label="Next lower">›</button></div>
+      <div class="outfit-sum" id="outfitSum"></div>
+    </div>
+  </div>
+</section>
+
+<section class="idea">
+  <svg class="sweep" viewBox="600 240 880 330" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+  <p class="wrap" id="idea">Style is not about following every trend. It is about knowing what works for you. A7 brings together menswear and everyday essentials for a more confident way of dressing.</p>
+</section>
+
+<section class="wrap order" id="order">
+  <h2 class="big">From rail to your door</h2>
+  <ol>
+    <li><div data-lottie="pick"></div><h3>Pick a piece</h3><p>Browse the rail or the shop.</p></li>
+    <li><div data-lottie="size"></div><h3>Choose your size</h3><p>The size finder helps if you are unsure.</p></li>
+    <li><div data-lottie="pay"></div><h3>Pay</h3><p>Log in and check out on the A7 store.</p></li>
+    <li><div data-lottie="pack"></div><h3>We pack it</h3><p>Your order is checked and boxed.</p></li>
+    <li><div data-lottie="ship"></div><h3>Track it</h3><p>Follow each step in your account.</p></li>
+  </ol>
+</section>
+
+<section id="owners" class="owners">
+  <div class="wrap">
+    <h2 class="big">The names on the label</h2>
+    <p>Meet the owners of A7 Fashion. Pull a tag, or tap it to turn it over.</p>
+    <div class="tags" id="tags"></div>
+  </div>
+</section>
+
+<section class="finale">
+  <div class="wrap">
+    <h2 class="big">Find your next favourite.</h2>
+    <a class="btn white" href="#shop">Shop the collection</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo foot-logo" data-lottie="logo" data-ink="#ffffff" role="img" aria-label="A7 Fashion"></div>
+    <div class="foot-links">
+      <div><h3>Shop</h3><a href="#shop" data-cat="all">Everything</a><a href="#shop" data-cat="shirts">Shirts</a><a href="#shop" data-cat="jackets">Jackets</a><a href="#shop" data-cat="sportswear">Sportswear</a></div>
+      <div><h3>Help</h3><a href="#fit">Find your size</a><a href="#order">How ordering works</a><a href="#owners">Owners</a></div>
+      <div><h3>Account</h3><a data-store="/login">Log in</a><a data-store="/orders">Track an order</a><a data-store="/profile">Your details</a></div>
+    </div>
+    <p class="fine">© <span id="year"></span> A7 Fashion</p>
+  </div>
+</footer>
+
+<dialog id="product" class="sheet product" aria-label="Product" data-lenis-prevent></dialog>
+<dialog id="bag" class="side" aria-label="Your bag" data-lenis-prevent></dialog>
+<dialog id="saved" class="side" aria-label="Saved items" data-lenis-prevent></dialog>
+<dialog id="search" class="sheet search" aria-label="Search" data-lenis-prevent>
+  <form method="dialog"><input id="q" type="search" placeholder="Shirt, jacket, red lower" aria-label="Search products" autocomplete="off"><button class="ico x" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+  <div id="found"></div>
+</dialog>
+<dialog id="menu" class="side menu" aria-label="Menu" data-lenis-prevent>
+  <form method="dialog"><button class="ico x" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+  <a href="#shop">Shop</a><a href="#rail">The rail</a><a href="#room">3D room</a><a href="#fit">Find your size</a><a href="#outfit">Build an outfit</a><a href="#owners">Owners</a><a class="sm" data-store="/login">Log in</a><a class="sm" data-store="/orders">Track an order</a>
+</dialog>
+<div id="toast" role="status"><div class="tick"></div><span></span><button data-open="bag">View bag</button></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
